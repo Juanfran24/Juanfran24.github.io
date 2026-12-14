@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Experience from '../components/Experience.astro';
+import Toolkit from '../components/Toolkit.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+
+const projects = (await getCollection('projects')).sort((first, second) => first.data.order - second.data.order);
+const reservedAnchors = new Set(['top', 'main', 'projects', 'experience', 'stack', 'contact',
+  'hero-title', 'projects-title', 'experience-title', 'stack-title', 'contact-title']);
+
+for (const project of projects) {
+  if (reservedAnchors.has(project.id)) {
+    throw new Error(`Project "${project.id}" uses a reserved homepage anchor. Rename its Markdown file.`);
+  }
+}
+---
+<Base title={`Juan Esteban Franco — ${profile.role}`} description={profile.description}>
+  <div id="top"></div>
+  <Navbar />
+  <main id="main" class="shell" tabindex="-1">
+    <Hero />
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <p class="eyebrow">01 / Personal projects</p>
+      <h2 id="projects-title">Selected work<span class="text-accent">.</span></h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+    <Experience />
+    <Toolkit />
+  </main>
+  <Footer />
+</Base>

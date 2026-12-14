@@ -1,0 +1,31 @@
+---
+import { certifications, education, toolkit } from '../data/profile';
+---
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <p class="eyebrow">03 / Toolkit</p>
+  <h2 id="stack-title">How I work<span class="text-accent">.</span></h2>
+  <div class="grid gap-5 md:grid-cols-2">
+    <div class="panel grid gap-5 p-6">
+      {toolkit.map(({ title, technologies }) => (
+        <div>
+          <h3>{title}</h3>
+          <ul class="mt-3 flex flex-wrap gap-2" role="list">
+            {technologies.map((technology) => <li class="badge">{technology}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="panel p-6">
+      <h3>AI-assisted development</h3>
+      <p class="mt-3 text-muted">I use Claude Code and Codex to explore codebases, diagnose failures and review changes. For recurring tasks, I build workflows that follow the team’s architecture and coding conventions.</p>
+      <p class="mt-3 text-muted">Strict typing, automated tests and code review are part of how I verify changes before merging.</p>
+    </div>
+  </div>
+  <details class="panel mt-5 px-6">
+    <summary class="cursor-pointer py-4 font-semibold">Education &amp; certifications</summary>
+    <div class="grid gap-5 pb-6 text-sm text-muted md:grid-cols-2">
+      <ul class="list-disc space-y-2 pl-5">{education.map((entry) => <li>{entry}</li>)}</ul>
+      <ul class="list-disc space-y-2 pl-5">{certifications.map((entry) => <li>{entry}</li>)}</ul>
+    </div>
+  </details>
+</section>

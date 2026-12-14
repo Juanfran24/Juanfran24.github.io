@@ -1,0 +1,14 @@
+---
+import { profile } from '../data/profile';
+---
+<footer id="contact" class="section shell" aria-labelledby="contact-title">
+  <p class="eyebrow">04 / Remote · LATAM &amp; worldwide</p>
+  <h2 id="contact-title">Let’s talk<span class="text-accent">.</span></h2>
+  <p class="text-muted">Looking for a mobile or front-end engineer? I’d like to hear what you’re building.</p>
+  <div class="mt-5 flex flex-wrap items-center gap-4">
+    <a class="button button-primary" href={`mailto:${profile.email}`}>Email me ↗</a>
+    <a class="inline-link" href={profile.linkedin}>LinkedIn ↗</a>
+    <a class="inline-link" href="#top">Back to top ↑</a>
+  </div>
+  <p class="mt-10 text-sm text-muted">Juan Esteban Franco · Cali, Colombia</p>
+</footer>

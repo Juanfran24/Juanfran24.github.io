@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#205582"/>
+  <path d="M90 0v360M245 0v360M400 0v360M555 0v360" stroke="#2a618e" stroke-width="77"/>
+  <g fill="none" stroke="#a4d7fd" opacity=".45" stroke-width="2">
+    <rect x="31" y="27" width="578" height="306" rx="4"/><circle cx="320" cy="180" r="77"/>
+    <path d="M320 27v306M31 105h87v150H31m578-150h-87v150h87"/>
+  </g>
+  <g transform="translate(320 220) rotate(7)" font-family="system-ui,sans-serif">
+    <rect x="-127" y="-176" width="254" height="368" rx="33" fill="#081321"/>
+    <rect x="-120" y="-169" width="240" height="354" rx="27" fill="#102237"/>
+    <text x="-101" y="-125" fill="#eff7ff" font-size="17" font-weight="700">Nuestro Partido</text>
+    <rect x="-101" y="-103" width="202" height="96" rx="16" fill="#80caff"/>
+    <text x="-84" y="-72" fill="#0e2036" font-size="13">Jueves · 8 PM</text>
+    <text x="-84" y="-39" fill="#0e2036" font-size="24" font-weight="700">12 / 14 inscritos</text>
+    <text x="-101" y="27" fill="#eff7ff" font-size="14" font-weight="700">Convocatoria</text>
+    <path d="M-101 66H101M-101 108H101" stroke="#415f7a"/>
+    <text x="-82" y="56" fill="#eff7ff" font-size="13">Jugador 01</text>
+    <text x="-82" y="98" fill="#eff7ff" font-size="13">Jugador 02</text>
+    <circle cx="-96" cy="51" r="4" fill="#80caff"/>
+    <circle cx="-96" cy="93" r="4" fill="#80caff"/>
+  </g>
+</svg>

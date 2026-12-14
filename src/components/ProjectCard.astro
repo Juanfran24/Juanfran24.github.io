@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, category, status, stack, image, imageAlt, illustration, demo, release, repository } = project.data;
+const { Content } = await render(project);
+---
+<article id={project.id} aria-label={title} class="project-card panel flex flex-col overflow-hidden">
+  {image && imageAlt && <figure class="relative">
+    <Image class="aspect-video w-full object-cover" src={image} alt={imageAlt} width={640} loading="lazy" />
+    {illustration && <figcaption class="absolute right-3 bottom-3 rounded-md bg-night/90 px-2 py-1 font-mono text-xs">Illustrative preview</figcaption>}
+  </figure>}
+  <div class="flex grow flex-col p-5 sm:p-6">
+    <p class="eyebrow">{category} · {status}</p>
+    <h3 class="mt-2">{title}</h3>
+    <p class="mt-3 font-semibold">{summary}</p>
+    <div class="my-4 space-y-3 text-sm leading-relaxed text-muted [&_strong]:text-ink"><Content /></div>
+    <ul class="mt-auto flex flex-wrap gap-2" aria-label="Technologies" role="list">
+      {stack.map((technology) => <li class="badge">{technology}</li>)}
+    </ul>
+    {(demo || release || repository) && (
+      <div class="mt-5 flex flex-wrap gap-3">
+        {demo && <a class="button button-primary" href={demo} aria-label={`Live demo for ${title}`}>Live demo ↗</a>}
+        {release && <a class="button button-primary" href={release} aria-label={`View release for ${title}`}>View release ↗</a>}
+        {repository && <a class="button" href={repository} aria-label={`Source code for ${title}`}>Source code ↗</a>}
+      </div>
+    )}
+  </div>
+</article>

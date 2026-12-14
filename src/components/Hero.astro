@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/foto-pro.png';
+import { profile } from '../data/profile';
+---
+<section class="hero grid items-center gap-10 py-12 md:py-20" aria-labelledby="hero-title">
+  <div>
+    <p class="eyebrow"><span aria-hidden="true">●</span> Open to remote opportunities</p>
+    <h1 id="hero-title" class="mt-4">Juan Esteban<br />Franco<span class="text-accent">.</span></h1>
+    <p class="mt-4 font-display text-2xl font-bold md:text-3xl">{profile.role}</p>
+    <p class="mt-4 max-w-[52ch] text-muted md:text-lg">{profile.description}</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a class="button button-primary" href="#projects">View my work <span aria-hidden="true">↓</span></a>
+      <a class="button" href={profile.cv} download>Download CV <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="mt-5 flex flex-wrap gap-x-5 text-sm text-muted">
+      <a class="inline-link" href={profile.github}>GitHub ↗</a>
+      <a class="inline-link" href={profile.linkedin}>LinkedIn ↗</a>
+      <a class="inline-link" href={`mailto:${profile.email}`}>Email ↗</a>
+    </div>
+  </div>
+  <figure class="portrait">
+    <Image src={portrait} alt={`Studio portrait of ${profile.name}`} width={864} widths={[384, 576, 864]} sizes="(max-width: 767px) min(100vw, 340px), 440px" format="webp" priority />
+    <figcaption>{profile.location}</figcaption>
+  </figure>
+</section>
+<dl class="grid grid-cols-3 gap-2 border-t border-edge py-6 text-center text-xs text-muted sm:text-sm">
+  <div><dt class="stat">4+</dt><dd>Years in software</dd></div>
+  <div><dt class="stat">300K+</dt><dd>Active users of Blu Personas</dd></div>
+  <div><dt class="stat">B2</dt><dd>English · EF SET</dd></div>
+</dl>

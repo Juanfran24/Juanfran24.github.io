@@ -1,0 +1,15 @@
+---
+import { experience } from '../data/profile';
+---
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <p class="eyebrow">02 / Career</p>
+  <h2 id="experience-title">Experience<span class="text-accent">.</span></h2>
+  <ol class="panel divide-y divide-edge px-5 md:px-8" role="list">
+    {experience.map(({ company, period, role, details }) => (
+      <li class="grid gap-2 py-6 sm:grid-cols-[1fr_2fr] sm:gap-6">
+        <div><p class="font-semibold">{company}</p><p class="font-mono text-xs text-muted">{period}</p></div>
+        <div><h3>{role}</h3><p class="mt-2 text-muted">{details}</p></div>
+      </li>
+    ))}
+  </ol>
+</section>
