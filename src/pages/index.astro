@@ -25,9 +25,8 @@ for (const project of projects) {
   <main id="main" class="shell" tabindex="-1">
     <Hero />
     <section id="projects" class="section" aria-labelledby="projects-title">
-      <p class="eyebrow">01 / Personal projects</p>
       <h2 id="projects-title">Selected work<span class="text-accent">.</span></h2>
-      <div class="grid gap-5 md:grid-cols-2">
+      <div class="project-grid grid gap-5">
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>

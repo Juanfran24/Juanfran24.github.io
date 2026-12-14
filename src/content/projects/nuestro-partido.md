@@ -1,17 +1,14 @@
 ---
 title: Nuestro Partido
-summary: Organize weekly football matches, track minutes played and keep a record of cash payments.
+summary: Fill open spots after cancellations without rebuilding a weekly football roster in chat.
 category: Web app
-status: Deployed
+status: Organizer sign-in
 order: 2
-stack: [Next.js, React, TypeScript, Supabase, PostgreSQL, PWA]
-image: ../../assets/nuestro-partido.svg
-imageAlt: "Illustration of a weekly match sign-up screen with time and attendance"
-illustration: true
+stack: [Next.js, TypeScript, Supabase, PostgreSQL]
 demo: https://proyecto-futbol-blue.vercel.app/
 repository: https://github.com/Juanfran24/proyecto_futbol
 ---
 
-**The problem:** A weekly match is hard to manage across chat messages. Players sign up through a link shared on WhatsApp, and the organizer can see who’s coming and record actual playing time and payments.
+I worked on roster management. While registration is open, a cancellation moves the next eligible player into the vacant spot. Players who chose substitute-only stay off the starting lineup.
 
-**Technical decision:** A browser-first PWA keeps installation optional. Next.js serves the experience and Supabase provides authentication and PostgreSQL storage.
+**Technical decision:** A [PostgreSQL function](https://github.com/Juanfran24/proyecto_futbol/blob/main/supabase/migrations/202611130001_phase1.sql#L99-L115) locks the match row and reassigns spots in confirmation order, respecting player preferences and team limits.

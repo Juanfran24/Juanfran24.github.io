@@ -2,7 +2,6 @@
 import { certifications, education, toolkit } from '../data/profile';
 ---
 <section id="stack" class="section" aria-labelledby="stack-title">
-  <p class="eyebrow">03 / Toolkit</p>
   <h2 id="stack-title">How I work<span class="text-accent">.</span></h2>
   <div class="grid gap-5 md:grid-cols-2">
     <div class="panel grid gap-5 p-6">
@@ -24,8 +23,14 @@ import { certifications, education, toolkit } from '../data/profile';
   <details class="panel mt-5 px-6">
     <summary class="cursor-pointer py-4 font-semibold">Education &amp; certifications</summary>
     <div class="grid gap-5 pb-6 text-sm text-muted md:grid-cols-2">
-      <ul class="list-disc space-y-2 pl-5">{education.map((entry) => <li>{entry}</li>)}</ul>
-      <ul class="list-disc space-y-2 pl-5">{certifications.map((entry) => <li>{entry}</li>)}</ul>
+      <div>
+        <h3 class="mb-3 text-lg text-ink">Education</h3>
+        <ul class="list-disc space-y-2 pl-5">{education.map((entry) => <li>{entry}</li>)}</ul>
+      </div>
+      <div>
+        <h3 class="mb-3 text-lg text-ink">Certifications</h3>
+        <ul class="list-disc space-y-2 pl-5">{certifications.map((entry) => <li>{entry}</li>)}</ul>
+      </div>
     </div>
   </details>
 </section>

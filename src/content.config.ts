@@ -16,9 +16,9 @@ export const collections = {
       stack: z.array(z.string()).min(1),
       image: image().optional(),
       imageAlt: z.string().trim().min(1).optional(),
-      illustration: z.boolean().default(false),
       demo: publicUrl.optional(),
       release: publicUrl.optional(),
+      releaseLabel: z.string().trim().min(1).optional(),
       repository: publicUrl.optional(),
     }).refine(({ image, imageAlt }) => !image || imageAlt, {
       path: ['imageAlt'],

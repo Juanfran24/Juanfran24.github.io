@@ -23,14 +23,14 @@ npm run preview
 ## Actualizar contenido
 
 - Perfil, experiencia y formación: `src/data/profile.ts`.
-- CV descargable: `public/cv/Profile-linkedin.pdf`.
+- CV descargable: `public/cv/Juan_Esteban_Franco_Frontend_Engineer.pdf`.
 - Proyectos: crea un Markdown de nombre corto con guiones en `src/content/projects/`. Copia el encabezado de un proyecto existente y ajusta el título, resumen, categoría, estado, orden y stack. Si incluyes una imagen de `src/assets/`, añade también su texto alternativo.
-- El cuerpo del Markdown aparece directamente en la tarjeta. Resume el problema, el resultado y una decisión técnica. Añade `demo`, `repository` o `release` solo si tienes un enlace público. Usa `illustration: true` si la imagen es ilustrativa.
+- La ficha con menor `order` se destaca automáticamente. El cuerpo del Markdown aparece directamente en la tarjeta. Resume el problema, la contribución y una decisión técnica verificable. Añade `demo`, `repository` o `release` solo si tienes un enlace público. Usa `releaseLabel` para identificar la descarga. Si no hay una captura real, omite `image` e `imageAlt`.
 - El nombre del archivo determina el ancla. Por ejemplo, `easy-expenses.md` se comparte como `/#easy-expenses`. Evita los nombres de secciones reservados, como `projects` y `experience`.
 
 ## Hosting
 
-**GitHub Pages** es la opción inicial para conservar `https://juanfran24.github.io/`. El repositorio corresponde a un sitio personal, por lo que `base` es `/`. Cuando vayas a publicar, acuerda la transición de la rama predeterminada `master` a `main` y selecciona **Settings → Pages → Source → GitHub Actions**. Cada push a `main` ejecuta el chequeo, compila, ejecuta las pruebas y publica `dist/` mediante `.github/workflows/deploy.yml`.
+El sitio se publica en **GitHub Pages** en `https://juanfran24.github.io/`. Como es un sitio personal, `base` es `/`. Cada push a `main` ejecuta el chequeo, compila, ejecuta las pruebas y publica `dist/` mediante `.github/workflows/deploy.yml`. Puedes seguir el despliegue en la pestaña **Actions** del repositorio.
 
 | Plataforma | Configuración | Cuándo elegirla |
 | --- | --- | --- |
