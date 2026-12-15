@@ -37,6 +37,22 @@ const person = {
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <script define:vars={{ analyticsHostname: canonical.hostname }}>
+      if (window.location.hostname === analyticsHostname) {
+        const measurementId = 'G-9GEGVCWEL0';
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', measurementId);
+
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+        document.head.append(tag);
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
