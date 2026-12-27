@@ -5,6 +5,8 @@ category: Web app
 status: Organizer sign-in
 order: 2
 stack: [Next.js, TypeScript, Supabase, PostgreSQL]
+image: ../../assets/nuestro-partido-screens.png
+imageAlt: Three Nuestro Partido screens on a phone with made-up players, showing an open match, the substitution log, and cash payments.
 demo: https://proyecto-futbol-blue.vercel.app/
 repository: https://github.com/Juanfran24/proyecto_futbol
 ---

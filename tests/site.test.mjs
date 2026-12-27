@@ -45,12 +45,12 @@ test('the static homepage loads the original Google tag only on the public hostn
   }
 });
 
-test('Easy Expenses and Nuestro Partido have unique shareable anchors and visible details', () => {
-  assert.ok(home.indexOf('id="easy-expenses"') < home.indexOf('id="nuestro-partido"'));
-  assert.ok(home.includes('Download Android MVP (v1.0)'));
+test('project cards have unique shareable anchors and visible details', () => {
+  assert.ok(home.indexOf('id="platario"') < home.indexOf('id="nuestro-partido"'));
+  assert.ok(home.indexOf('id="nuestro-partido"') < home.indexOf('id="zaska"'));
   assert.ok(home.includes('Visit app'));
   assert.ok(!home.includes('Live demo') && !home.includes('Watch walkthrough'));
-  for (const [slug, heading] of [['easy-expenses', 'Easy Expenses'], ['nuestro-partido', 'Nuestro Partido']]) {
+  for (const [slug, heading] of [['platario', 'Platario'], ['nuestro-partido', 'Nuestro Partido'], ['zaska', 'Zaska']]) {
     assert.equal(home.split(`id="${slug}"`).length, 2);
     const card = home.match(new RegExp(`<article[^>]+id="${slug}"[^>]*>([\\s\\S]*?)</article>`))?.[1];
     assert.ok(card, `Missing project card for ${slug}`);
@@ -61,6 +61,31 @@ test('Easy Expenses and Nuestro Partido have unique shareable anchors and visibl
   }
   assert.doesNotMatch(home, /href="(?:\/projects\/|undefined"|null"|")/);
   assert.ok(!existsSync('dist/projects'));
+});
+
+test('the Platario and Nuestro Partido cards show their screens', () => {
+  for (const slug of ['platario', 'nuestro-partido']) {
+    const card = home.match(new RegExp(`<article[^>]+id="${slug}"[^>]*>([\\s\\S]*?)</article>`))?.[1] ?? '';
+    const image = card.match(/<img\b[^>]*>/)?.[0] ?? '';
+    const src = image.match(/src="([^"]+)"/)?.[1];
+    assert.match(image, /alt="[^"]+"/);
+    assert.ok(src && existsSync(`dist${src}`), `Missing image for ${slug}`);
+  }
+  assert.ok(home.includes('href="https://github.com/Juanfran24/platario/releases/tag/v2.0.0"'));
+});
+
+test('the Zaska card plays its video on demand and links to the Android download', () => {
+  const card = home.match(/<article[^>]+id="zaska"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
+  const video = card.match(/<video\b[^>]*>/)?.[0] ?? '';
+  const poster = video.match(/poster="([^"]+)"/)?.[1];
+  assert.match(video, /src="\/videos\/zaska\.mp4"/);
+  assert.match(video, /aria-label="[^"]+"/);
+  assert.match(video, /\bcontrols\b/);
+  assert.match(video, /preload="none"/);
+  assert.doesNotMatch(video, /\bautoplay\b/);
+  assert.ok(existsSync('dist/videos/zaska.mp4'));
+  assert.ok(poster && existsSync(`dist${poster}`), 'Missing poster');
+  assert.ok(card.includes('href="https://github.com/Juanfran24/zaska/releases/latest/download/zaska.apk"'));
 });
 
 test('GitHub Pages deploys the static artifact from main', () => {

@@ -26,7 +26,8 @@ npm run preview
 - CV descargable: `public/cv/Juan_Esteban_Franco_Frontend_Engineer.pdf`.
 - Proyectos: crea un Markdown de nombre corto con guiones en `src/content/projects/`. Copia el encabezado de un proyecto existente y ajusta el título, resumen, categoría, estado, orden y stack. Si incluyes una imagen de `src/assets/`, añade también su texto alternativo.
 - La ficha con menor `order` se destaca automáticamente. El cuerpo del Markdown aparece directamente en la tarjeta. Resume el problema, la contribución y una decisión técnica verificable. Añade `demo`, `repository` o `release` solo si tienes un enlace público. Usa `releaseLabel` para identificar la descarga. Si no hay una captura real, omite `image` e `imageAlt`.
-- El nombre del archivo determina el ancla. Por ejemplo, `easy-expenses.md` se comparte como `/#easy-expenses`. Evita los nombres de secciones reservados, como `projects` y `experience`.
+- Para mostrar un vídeo, guarda el MP4 en `public/videos/` y añade `video: /videos/nombre.mp4`. `image` pasa a ser su portada. El vídeo se descarga solo al reproducirlo.
+- El nombre del archivo determina el ancla. Por ejemplo, `platario.md` se comparte como `/#platario`. Evita los nombres de secciones reservados, como `projects` y `experience`.
 
 ## Hosting
 

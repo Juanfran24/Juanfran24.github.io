@@ -16,6 +16,7 @@ export const collections = {
       stack: z.array(z.string()).min(1),
       image: image().optional(),
       imageAlt: z.string().trim().min(1).optional(),
+      video: z.string().regex(/^\/videos\/[\w-]+\.mp4$/).optional(),
       demo: publicUrl.optional(),
       release: publicUrl.optional(),
       releaseLabel: z.string().trim().min(1).optional(),
@@ -23,6 +24,9 @@ export const collections = {
     }).refine(({ image, imageAlt }) => !image || imageAlt, {
       path: ['imageAlt'],
       message: 'Add alternative text when a project has an image.',
+    }).refine(({ video, image }) => !video || image, {
+      path: ['image'],
+      message: 'Add an image to use as the poster of the video.',
     }),
   }),
 };

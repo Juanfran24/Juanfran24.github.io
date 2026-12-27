@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 
@@ -8,11 +8,13 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, category, status, stack, image, imageAlt, demo, release, releaseLabel, repository } = project.data;
+const { title, summary, category, status, stack, image, imageAlt, video, demo, release, releaseLabel, repository } = project.data;
 const { Content } = await render(project);
+const poster = video && image && await getImage({ src: image, width: 720, format: 'webp' });
 ---
-<article id={project.id} aria-label={title} class="project-card panel flex flex-col overflow-hidden">
-  {image && imageAlt && <Image class="max-h-96 w-full object-contain" src={image} alt={imageAlt} width={800} loading="lazy" />}
+<article id={project.id} aria-label={title} class:list={["project-card panel flex flex-col overflow-hidden", poster && "project-card-video", !poster && image && "project-card-image"]}>
+  {poster && <video src={video} poster={poster.src} width={poster.attributes.width} height={poster.attributes.height} aria-label={imageAlt} controls muted loop playsinline preload="none" />}
+  {!poster && image && imageAlt && <Image src={image} alt={imageAlt} width={1120} widths={[560, 840, 1120]} sizes="(max-width: 959px) 85vw, 528px" format="webp" loading="lazy" />}
   <div class="flex grow flex-col p-5 sm:p-6">
     <p class="eyebrow">{category} · {status}</p>
     <h3 class="mt-2">{title}</h3>

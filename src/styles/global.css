@@ -46,6 +46,9 @@
     border-color: #80caff55;
   }
   .project-card:first-child h3 { font-size: clamp(1.85rem, 3vw, 2.5rem); }
+  .project-copy { max-width: 72ch; }
+  .project-card-image > img { @apply mx-auto h-auto w-full max-w-xl px-5 pt-5; }
+  .project-card-video video { @apply mx-auto mt-5 h-auto w-3/5 max-w-60 rounded-2xl border border-edge; }
   .panel { @apply min-w-0 rounded-3xl border border-edge bg-panel; }
   .badge { @apply rounded-full border border-edge px-3 py-1 font-mono text-xs text-muted; }
   .portrait {
@@ -66,10 +69,13 @@
   .hero { grid-template-columns: minmax(0, 1fr) min(27vw, 310px); column-gap: 3rem; }
   .nav-row { gap: 1.5rem; }
   .brand { margin-right: auto; }
+  .project-card-video { flex-direction: row; align-items: center; }
+  .project-card-video video { width: 15rem; margin: 1.5rem 0 1.5rem 1.5rem; }
 }
 
 @media (min-width: 60rem) {
-  .project-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .project-card-image { flex-direction: row; align-items: center; }
+  .project-card-image > img { width: 50%; margin: 0; padding: 1.5rem 0 1.5rem 1.5rem; }
   .project-card:first-child > div { padding: 2rem; }
   .project-card:first-child > div > p:nth-of-type(2) { font-size: 1.2rem; }
 }
